@@ -102,7 +102,7 @@ input[type=range]{flex:1;accent-color:var(--ac);height:44px}
     <div id="toast" hidden></div>
     <div id="tinfo" hidden></div><div id="hgate" role="group" aria-label="Gear shifter" hidden></div>
     <div id="hint">Drag to spin · pinch to zoom · tap a part</div>
-    <div id="dyn" hidden><canvas id="dyncv"></canvas><div id="dynmsg" hidden></div><button class="tb done" id="dynx">Done</button></div>
+    <div id="dyn" hidden><div class="ghd"><button class="tb done" id="dynx">Done</button><div class="gt"><span id="dynr"></span><span id="dynq"></span></div></div><div id="dynb"><canvas id="dyncv"></canvas></div><div id="dynmsg" hidden></div></div>
     <div id="flash" hidden></div>
   </div>
   <div id="sheet">
@@ -232,7 +232,8 @@ body[data-box=seq] #gate{display:none}body[data-box=seq] #seq{display:grid;order
 #eng [hidden]{display:none!important}#sheet{padding:10px 0 calc(env(safe-area-inset-bottom) + 8px)}#parts{margin-top:8px}#swap,#bpanel{display:flex;flex-direction:column;min-height:0}#swap{height:clamp(300px,42dvh,440px);margin:-10px 0 calc(env(safe-area-inset-bottom)*-1 - 8px)}
 #bpanel{position:static!important;max-height:none!important;height:clamp(340px,56dvh,640px);flex:none;padding:0!important;background:var(--pn)!important;border-top:1px solid var(--line)!important;overflow:hidden!important}#swap .gbd,#bpanel .gbd{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}
 #eng.busy #stress,#eng.busy .tools #xray{display:none}#eng #stage{min-height:150px}
-#dynx{top:6px!important;left:6px;right:auto!important;min-height:44px!important}
+#dynx{position:static!important;min-height:44px!important}#dyn{display:flex;flex-direction:column;background:rgba(10,10,12,.94);height:52%;min-height:210px}#dyn .ghd{padding:7px 8px;gap:12px}#dynr{font-size:12px!important;color:var(--mut)!important}#dynr b{display:inline!important;font:700 18px/1.1 Oxanium,sans-serif!important;color:#e4e4e8;margin-left:7px}#dynr b:first-child{color:var(--ac);margin-left:0}#dynb{flex:1;min-height:0;position:relative}#dyncv{position:absolute;inset:0}
+#dynmsg{position:static!important;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;line-height:1.35}#dynmsg .tb{margin-top:0;min-height:40px}#eng.dy #hint,#eng.dy #hgate{display:none}
 .bst{flex:none;display:grid!important;grid-template-columns:auto auto auto minmax(0,1fr)!important;gap:14px!important;align-items:center;padding:8px 14px;margin:0!important;border-bottom:1px solid var(--line)}.bst[hidden]{display:none!important}.bst>div{background:none!important;padding:0!important}.bst b{display:inline!important;font:700 19px/1 Oxanium,sans-serif!important;color:var(--ink)!important}.bst span{font-size:12px!important;color:var(--mut);margin-left:4px}.bst .rk{text-align:right}.bst .rk i{display:block;height:4px;border-radius:2px;background:#2a2a30;margin-top:5px;overflow:hidden}.bst .rk u{display:block;height:100%;border-radius:2px;transition:width .25s}
 .orow{padding:0 0 12px}.orow h4{margin:2px 2px 6px;font:600 13px Inter,system-ui,sans-serif;color:var(--mut)}.orow h4 b{color:var(--ink);font-family:Oxanium,sans-serif;font-size:15px;margin-left:4px}.orow input[type=range]{width:100%;margin:0;height:40px}
 .ocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}.oc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;min-height:52px;padding:9px 11px;border-radius:12px;background:var(--pn2);border:1px solid var(--line)}.oc b{font:700 15px/1.15 Oxanium,sans-serif}.oc span{font-size:12px;line-height:1.3;color:var(--mut)}.oc em{margin-top:auto;font-style:normal;font-weight:600;font-size:12px;color:var(--mut)}.oc[aria-pressed=true]{background:var(--ac3);border-color:var(--ac)}.oc em.fit{color:var(--ink)}
@@ -250,6 +251,16 @@ body[data-box=seq] #gate{display:none}body[data-box=seq] #seq{display:grid;order
 #eng.gated #hint{left:190px;right:10px}
 @media (min-width:700px) and (min-height:561px){#tinfo{top:78px}}
 @media (max-height:560px){#tinfo{top:66px}#tinfo small{background:rgba(12,12,15,.82);border-radius:7px;padding:3px 8px;color:#c9c9d0}}
+/* sideways phones: nothing under the notch or the home bar */
+@media (orientation:landscape){#mname,#tinfo{left:calc(env(safe-area-inset-left) + 14px)}#hgate{left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 8px)}#dyn{left:calc(env(safe-area-inset-left) + 8px);bottom:calc(env(safe-area-inset-bottom) + 8px)}#hint{left:env(safe-area-inset-left);bottom:calc(env(safe-area-inset-bottom) + 8px)}#eng.gated #hint{left:calc(env(safe-area-inset-left) + 150px)}}
+@media (orientation:landscape) and (max-height:560px){#dyn{height:auto;top:8px;min-height:0;right:8px;z-index:4}}
+@media (min-width:700px) and (orientation:portrait){#mctl{flex-wrap:wrap;overflow:visible}}
+#tinfo small{background:rgba(12,12,15,.82);border-radius:7px;padding:3px 8px;color:#c9c9d0}
+.mcard b{overflow-wrap:normal;hyphens:none}
+@media (max-width:389px) and (orientation:portrait){#mname b{font-size:21px;white-space:nowrap}#hgate{width:126px;height:110px}#eng.gated #hint{left:146px}}
+@media (max-height:720px) and (orientation:portrait){#dyn{height:auto;top:8px;min-height:0;z-index:4}}
+.srow>.sw:not(:only-child):is([id$=acol],[id$=acol2],.bc){flex-wrap:nowrap;gap:6px}
+.gin.wide .mg{grid-template-columns:repeat(auto-fill,minmax(152px,1fr))}@media (min-width:700px){.gin.wide .mg{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}}
 </style>
 <main id="drv">
   <div id="roadw"><canvas id="road3u"></canvas><canvas id="road"></canvas><canvas id="mini" role="button" tabindex="0" aria-label="Open the map"></canvas>
@@ -452,6 +463,16 @@ const PRESET_PH={inline:{1:[0],2:[0,180],3:[0,240,120],4:[0,180,180,0],5:[0,144,
  v:{1:[0],2:[0,180],3:[0,120,240],4:[0,90,270,180],5:[0,216,72,288,144],6:[0,120,240,240,120,0]},
  boxer:{2:[0,180],4:[0,180,180,0],6:[0,180,240,60,120,300]},w:{6:[0,120,240,240,120,0],8:[0,90,270,180,180,270,90,0]}};
 
+/* who fires when. rows: the cylinder numbers sharing each crank pin, front to back, first-numbered bank first */
+const FOS={
+ inline3:{o:[1,2,3]},inline4:{o:[1,3,4,2]},inline5:{o:[1,2,4,5,3]},inline6:{o:[1,5,3,6,2,4]},boxer4:{o:[1,3,2,4]},
+ v6:{o:[1,2,3,4,5,6],rows:[[1,2],[3,4],[5,6]],va:60},
+ v8:{o:[1,5,4,8,6,3,7,2],rows:[[1,5],[2,6],[3,7],[4,8]],va:90},v8d:{o:[1,2,7,8,4,5,6,3],rows:[[1,2],[3,4],[5,6],[7,8]],va:90},
+ v10:{o:[1,6,5,10,2,7,3,8,4,9],t:[0,90,144,234,288,378,432,522,576,666],rows:[[1,6],[2,7],[3,8],[4,9],[5,10]],va:90},
+ v12:{o:[1,12,4,9,2,11,6,7,3,10,5,8],rows:[[1,12],[2,11],[3,10],[4,9],[5,8],[6,7]],va:60},
+ w16:{o:[1,14,9,4,7,12,15,6,13,8,3,16,11,2,5,10],rows:[[1,9],[2,10],[3,11],[4,12],[5,13],[6,14],[7,15],[8,16]],va:90}};
+function foOf(c){if(c.noOut||c.kind=='v'&&c.n==8&&c.flat)return null;const f=FOS[c.kind+c.n+(c.diesel&&c.kind=='v'&&c.n==8?'d':'')];if(!f||f.va&&(c.va||(c.kind=='w'?90:60))!=f.va)return null;return{...f,at:k=>{const i=f.o.indexOf(k);return f.t?f.t[i]:i*720/f.o.length}}}
+
 /* ---- turbo + supercharger parts ---- */
 function makeTurbo(par,add,P,s,keyP=''){const T=new THREE.Group();T.position.copy(P);T.scale.setScalar(s);par.add(T);const K=k=>keyP+k;
  let m=add(T,cylGeo(.2,.36,28),M.steel,K('chra'));m.rotation.z=Math.PI/2;
@@ -489,14 +510,16 @@ function makeBlower(par,add,P,len,s){const B=new THREE.Group();B.position.copy(P
 function buildPiston(o){
  const V3=THREE.Vector3,g=new THREE.Group(),kind=o.kind,n=o.n,rows=kind=='inline'||kind=='boxer'?n:n/2,u=.36/43;
  const bore=(o.bore||86)/2*u,r=(o.stroke||86)/2*u,L=r*3.3,deck=L+r+.36,sp=Math.max(1,bore*2+.3),dohc=o.dohc!==false,ind=o.ind||'na';
- const x0=-(rows-1)*sp/2,xa=x0-.8,xb=-x0+.8,ph=o.ph||PRESET_PH[kind][rows];
+ const x0=-(rows-1)*sp/2,xa=x0-.8,xb=-x0+.8,FO=foOf(o),V2=FO&&FO.rows,b2=(o.va||(kind=='w'?90:60))/2,pinA=(k,b)=>mod(b-FO.at(k),360),ph=FO?V2?V2.map(q=>pinA(q[0],-b2)):FO.o.map((_,j)=>pinA(j+1,kind=='boxer'?j%2?90:-90:0)):o.ph||PRESET_PH[kind][rows],/* where two rods on one pin would fire unevenly, the pin is split */phB=V2?V2.map(q=>pinA(q[1],b2)):ph;
  const add=(par,geo,mat,k,i=0,sh=0)=>{const m=tag(mk(geo,mat),k,i,sh);par.add(m);return m};
  const crank=new THREE.Group();g.add(crank);const xt=o.tback?xb-.26:xa+.15,tl=o.oem||o.tmg?lookOf('tmg',o):'belt',isBelt=tl=='belt'||o.oem&&(OEMS[o.oem]||{}).tmg&&OEMS[o.oem].tmg[1]=='belt',fw4=!o.noOut;
  let m=add(crank,cylGeo(.13,xb-xa+.3),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.x=(xa+xb)/2-.15;
  const wide=kind=='v'||kind=='w',pinW=wide?.52:.26,WG=webGeo(r);
  ph.forEach((p,j)=>{const f=p*D,x=x0+j*sp;
-  m=add(crank,cylGeo(.12,pinW),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.set(x,r*Math.cos(f),r*Math.sin(f));
-  for(const s of[-1,1]){const h=new THREE.Group();h.rotation.x=f;h.position.x=x+s*(pinW/2+.045);crank.add(h);m=add(h,WG,M.crank,'crank');m.rotation.y=Math.PI/2}});
+  const fB=phB[j]*D,spl=Math.abs(Math.sin((f-fB)/2))>.01;
+  if(spl){for(const[q,dx]of[[f,-.14],[fB,.14]]){m=add(crank,cylGeo(.12,.22),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.set(x+dx,r*Math.cos(q),r*Math.sin(q))}m=add(crank,cylGeo(r+.02,.05,28),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.x=x}
+  else{m=add(crank,cylGeo(.12,pinW),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.set(x,r*Math.cos(f),r*Math.sin(f))}
+  for(const s of[-1,1]){const h=new THREE.Group();h.rotation.x=s<0?f:fB;h.position.x=x+s*(pinW/2+.045);crank.add(h);m=add(h,WG,M.crank,'crank');m.rotation.y=Math.PI/2}});
  m=add(crank,cylGeo(.32,.12,32),M.crank,'crank');m.rotation.z=Math.PI/2;m.position.x=xa-.1;
  const ohv=!!o.ohv,dsl=!!o.diesel,cmP=kind=='inline'?[.55,0]:kind=='boxer'?[-.91,0]:[.95,0],prS=kind=='inline'?Math.max(.46,bore+.12):.42;const ohvP=c=>{const sd=kind=='boxer'?(c.pp.y>0?-1:1):-1;if(kind=='inline'&&!cmP[1])cmP[1]=sd*(c.pp.z||1)*.725;return{sd,tp:(x,lf)=>{const t=c.base.clone().addScaledVector(c.a,deck+.82+lf).addScaledVector(c.pp,sd*prS);t.x=x;return t}}};m=ohv?add(crank,gearGeo(.31,26,.12),M.gear2,'tgear'):add(crank,gearGeo(.12,15,.12),M.gear2,'belt');m.rotation.y=Math.PI/2;m.position.x=xt;
  if(o.noOut){m=add(crank,cylGeo(1.05,.14,48),M.fly,'fly');m.rotation.z=Math.PI/2;m.position.x=xb-.05;
@@ -506,12 +529,12 @@ function buildPiston(o){
  const va=o.va||(kind=='w'?90:60),C=[];
  ph.forEach((p,j)=>{const x=x0+j*sp;
   if(kind=='inline')C.push({p,b:0,x});
-  else if(kind=='v')[-va/2,va/2].forEach((b,bi)=>C.push({p,b,x:x+(bi?.13:-.13)}));
-  else if(kind=='w'){const st=j%2?7.5:-7.5;C.push({p,b:-va/2+st,x:x-.13,head:-va/2});C.push({p,b:va/2-st,x:x+.13,head:va/2})}
+  else if(kind=='v')[-va/2,va/2].forEach((b,bi)=>C.push({p:bi?phB[j]:p,b,x:x+(bi?.13:-.13),no:V2&&V2[j][bi]}));
+  else if(kind=='w'){const st=j%2?7.5:-7.5;C.push({p,b:-va/2+st,x:x-.13,head:-va/2,no:V2&&V2[j][0]});C.push({p:phB[j],b:va/2-st,x:x+.13,head:va/2,no:V2&&V2[j][1]})}
   else C.push({p,b:j%2?90:-90,x})});
  const banks=[...new Set(C.map(c=>c.b))],heads=[...new Set(C.map(c=>c.head??c.b))];
  C.forEach(c=>{c.bi=banks.indexOf(c.b);c.f0=mod(360-c.p+c.b,720)});
- [...C].sort((u2,w)=>u2.f0-w.f0).forEach((c,k)=>c.ex=(k%2)*360);
+ [...C].sort((u2,w)=>u2.f0-w.f0).forEach((c,k)=>c.ex=(k%2)*360);C.forEach((c,i)=>{c.no=c.no||i+1;if(FO)c.ex=Math.round(mod(c.f0-FO.at(c.no),720)/360)%2*360});
  const camG={},CG=camGeo(),HX=new Helix(.07,5),camPts=[];
  const bankV=b=>{const be=b*D,a=new V3(0,Math.cos(be),Math.sin(be)),pp=new V3(0,-Math.sin(be),Math.cos(be));if(b<0)pp.negate();return{a,pp,q:new THREE.Quaternion().setFromUnitVectors(Y,a)}};
  C.forEach((c,i)=>{
@@ -648,7 +671,7 @@ function buildPiston(o){
      const cc=new V3(c.x+v.s*.1,cmP[0],cmP[1]),dir=tp.clone().sub(cc).normalize();link(v.pr,cc.clone().addScaledVector(dir,.2+lf),tp);link(v.rk,tp,vT)}
     else if(v.rk){vT.copy(v.vg.position).addScaledVector(c.a,.76);const pv=c.base.clone().addScaledVector(c.a,deck+.86).addScaledVector(c.pp,-v.s*.12);pv.x=c.x;link(v.rk,pv,vT)}}}}
  function live(s){const c=C[s.i];
-  if(['piston','cyl','iv','ev','plug','rod','vspring','coil','rocker','itb','glow','dinj','pushrod'].includes(s.k)&&c)return`Cylinder ${s.i+1} · ${SN[Math.floor(c.cy/180)%4]} stroke`;
+  if(['piston','cyl','iv','ev','plug','rod','vspring','coil','rocker','itb','glow','dinj','pushrod'].includes(s.k)&&c)return`Cylinder ${c.no} · ${SN[Math.floor(c.cy/180)%4]} stroke`;
   if(['crank','fly','clutchdisc','pplate','cover','diaphragm','input'].includes(s.k))return`Crank angle ${Math.round(mod(th0,360))}°`;
   if(['cam','belt','ohvcam','tgear'].includes(s.k))return`Cam angle ${Math.round(mod(th0/2,360))}°, half crank speed`;
   if(['cwheel','twheel','comp','turb','chra','wg'].includes(s.k))return`Turbo shaft spins about 14× crank speed here (real ones top 150,000 rpm)`;
@@ -1069,7 +1092,7 @@ const P4=x=>x*x*x*x;function calc(c){c={...PDEF,dohc:true,ind:'na',psi:12,red:70
  const ve=(c.ohv?.845:c.dohc?1:.88)*(c.itb?1.04:1)*PO('cams',c.cams,c)[2]*PO('intk',c.intk,c)[2]*PO('exh',c.exh,c)[2]*PO('tune',c.tune,c)[2]*PO('hdr',c.hdr,c)[2]*PO('tb',c.tb,c)[2]*PO('valv',c.valv,c)[2]*PO('wp',c.wp,c)[2]*PO('pan',c.pan,c)[2];
  const icE=forced?PO('ic',c.ic,c)[2]:1,bf=forced?1+c.psi/14.7*(c.ind=='sc'?.68:.8)*icE*(c.fuel=='e85'?1.06:1):1;
  const raw=L*red/1000*9.5*ve*bf*(c.cal||1)*(forced&&!c.diesel&&c.psi>PO('coils',c.coils,c)[2]?.84:1),cap=c.ind=='sc'?PO('scsize',c.scsize,c)[2]:forced?PO('tsize',c.tsize,c)[2]*tw:1e9,chp=Math.min(raw,cap*1.05);
- const peakR=(c.ohv?.86:1)*(forced?(c.ind=='sc'?.6:.66)*red:.78*red*PO('cams',c.cams,c)[3]**.5),tq=chp*7127/peakR*.92*(c.calt||1),tqL=tq/L,whp=chp*(1-PO('dt',c.dt,c)[2]);
+ const peakR=(c.ohv?.86:1)*(forced?(c.oem&&!oemBoost(c)?.75:c.ind=='sc'?.6:.66)*red:.78*red*PO('cams',c.cams,c)[3]**.5),tq=chp*7127/peakR*.92*(c.calt||1),tqL=tq/L,whp=chp*(1-PO('dt',c.dt,c)[2]);
  const weak=forced&&!c.diesel&&c.psi>PO('coils',c.coils,c)[2];const injCap=injHP(c,PO('inj',c.inj,c))/(c.fuel=='e85'?1.35:1),pumpCap=PO('pump',c.pump,c)[2]/(c.fuel=='e85'?1.35:1);
  const loads=[
   ['pist','Pistons',tqL/PO('pist',c.pist,c)[2],'Cracked a piston: cast pistons can’t take this torque','piston'],
@@ -1080,10 +1103,11 @@ const P4=x=>x*x*x*x;function calc(c){c={...PDEF,dohc:true,ind:'na',psi:12,red:70
   ['fuel','Knock',forced?c.psi*PO('ic',c.ic,c)[3]*PO('tune',c.tune,c)[3]/(PO('fuel',c.fuel,c)[2]*PO('plugs',c.plugs,c)[2])*(c.kn||1):PO('tune',c.tune,c)[3]*.6,'Detonation melted a piston: needs more octane, intercooling or a safer tune','piston'],
   ['tmg','Timing drive',Math.pow(red/PO('tmg',c.tmg,c)[2],4),'The timing drive let go and the valves hit the pistons','belt'],
   ['inj','Fuel system',chp/Math.min(injCap,pumpCap),'Ran lean and melted the pistons: bigger injectors or fuel pump','piston'],
-  ...(forced?[[c.ind=='sc'?'scsize':'tsize',c.ind=='sc'?'Supercharger':'Turbo',Math.pow(raw/cap,2.4),c.ind=='sc'?'Over-spun the supercharger: the rotors chewed themselves up':'Over-spun the turbo: the compressor wheel shattered',c.ind=='sc'?'rotor':'cwheel']]:[])]
+  ...(forced?[[c.ind=='sc'?'scsize':'tsize',c.ind=='sc'?'Supercharger':'Turbo',Math.pow(raw/cap/1.35,2.4),c.ind=='sc'?'Over-spun the supercharger: the rotors chewed themselves up':'Over-spun the turbo: the compressor wheel shattered',c.ind=='sc'?'rotor':'cwheel']]:[])]
   .map(([k,n,v,msg,part])=>({k,n,v,msg,part})).sort((a,b)=>b.v-a.v);
- const clutchL=tq/PO('clutch',c.clutch,c)[2];
- return{c,L,chp,whp,tq,peakR,red,forced,spool:isT(c)?PO('tsize',c.tsize,c)[3]:0,loads,stress:loads[0].v,clutchL,weak}}
+ const clutchL=tq/PO('clutch',c.clutch,c)[2],spool=isT(c)?PO('tsize',c.tsize,c)[3]:0;let top=0;{const R={tq,peakR,red,forced,spool};for(let i=20;i<=60;i++)top=Math.max(top,curveAt(R,red*i/60).hp)}
+ /* a stock engine keeps its own measured torque curve; upgrades stretch it */const tab=c.oem&&oemCurve(c,{chp,tq,red,forced,spool});if(tab){top=0;for(const[r,t]of tab)top=Math.max(top,t*r/5252)}
+ return{hp0:chp,tab,c,L,chp:top,whp:top*(1-PO('dt',c.dt,c)[2]),tq,peakR,red,forced,spool:isT(c)?PO('tsize',c.tsize,c)[3]:0,loads,stress:loads[0].v,clutchL,weak}}
 function curveAt(R,r){if(R.tab){const T=R.tab;let lb=T[T.length-1][1];if(r<=T[0][0])lb=T[0][1];else for(let i=1;i<T.length;i++)if(r<=T[i][0]){const[a,b]=T[i-1],[c2,d]=T[i];lb=b+(d-b)*(r-a)/(c2-a);break}
   return{tq:lb/.7376,hp:lb*r/5252,boostF:R.forced?clamp((r-1500)/2000,0,1):0}}
  const x=r/R.red;let t;
@@ -1091,16 +1115,22 @@ function curveAt(R,r){if(R.tab){const T=R.tab;let lb=T[T.length-1][1];if(r<=T[0]
  else{const p=R.peakR/R.red;t=1-.55*((x-p)/p)**2;t=clamp(t,.35,1)}
  const tq=R.tq*t,hp=tq*r/7127;return{tq,hp,boostF:R.forced?(R.spool?clamp((r-R.spool*.7)/(R.spool*.6),0,1):Math.min(1,r/(R.red*.5))):0}}
 
+const OC0={},spF=(r,s)=>{if(!s)return 1;const q=clamp((r-s*.7)/(s*.6),0,1);return .42+.58*q*q*(3-2*q)};
+function oemCurve(c,R){const m=MODELS.find(x=>x.n==c.oem),bs=BASEC[c.oem];if(!m||!m.real||!bs)return null;let q=OC0[c.oem];if(!q){OC0[c.oem]=q={};const k=calc(bs);Object.assign(q,{chp:k.hp0,tq:k.tq,spool:k.spool,red:k.red})}if(!q.chp)return null;
+ const T=m.real.t,kh=R.chp/q.chp,kt=R.tq/q.tq,kr=R.red/q.red;let a=T[0][0],b=a,ma=0,mb=0;for(const[r,t]of T){if(t>ma){ma=t;a=r}if(t*r>mb){mb=t*r;b=r}}
+ const P=[];for(let i=1;i<T.length;i++)for(let j=0;j<4;j++){const f=j/4;P.push([T[i-1][0]+(T[i][0]-T[i-1][0])*f,T[i-1][1]+(T[i][1]-T[i-1][1])*f])}P.push(T[T.length-1]);
+ return P.map(([r,t])=>{const x=clamp((r-a)/Math.max(1,b-a),0,1),n=r*kr;return[n,t*(kt+(kh/kr-kt)*x)*spF(n,R.spool)/spF(n,q.spool)]})}
+
 /* ---- dyno run + explosions ---- */
 const tqL0=(R,k)=>R.tq/R.L/PO(k,R.c[k],R.c)[2];
 const DYN={on:false,rpm:0,pts:[],blown:false,R:null,snd:'m3e30',peak:{w:0,c:0,t:0},stress:0};
 function curCfg(){return cfgNow()}
 function sndFor(c){if(!c)return'm3e30';if(c.diesel)return'duramax';if(c.kind=='boxer')return c.n==6?'gt3rs':'b22';if(c.kind=='inline')return c.n==5?'quattro':c.n>=6?'z280':'m3e30';if(c.kind=='v'&&c.n==8)return c.flat?'gt3rs':'stang65';return c.n>=10?'gt3rs':'z280'}
 function stressUI(){const c=curCfg(),el=$('#stress');if(!c||curDef.cat!='Custom'){el.hidden=true;return}if(DYN.blown&&!DYN.on)return;el.hidden=false;
- const R=DYN.on?DYN.R:calc(c),v=DYN.on?DYN.stress:R.stress,p=Math.round(v*100),col=v<.75?'#2fd37a':v<.95?'#f2c21b':'#ff3b41';
- el.innerHTML=`<span>Blow-up risk <b style="color:${col}">${p}%</b></span><i><u style="width:${Math.min(100,p)}%;background:${col}"></u></i><em>${v>=.95?'⚠ '+R.loads[0].n:R.loads[0].n+' is the weak point'}</em>`}
+ const R=DYN.on?DYN.R:calc(c),v=DYN.on?DYN.stress:R.stress,p=pct(v),col=v<.75?'#2fd37a':v<.95?'#f2c21b':'#ff3b41';
+ el.innerHTML=`<span>Blow-up risk <b style="color:${col}">${p}%</b></span><i><u style="width:${Math.min(100,p)}%;background:${col}"></u></i><em>${v>=.95?'⚠ '+R.loads[0].n:'Weak point: '+R.loads[0].n.toLowerCase()}</em>`}
 function startDyno(){const c=curCfg();if(!c)return;if(DYN.blown){loadDef(curDef,true);DYN.blown=false}audioOn();
- DYN.R=calc(c);if(curDef.real){const q=curDef.real;Object.assign(DYN.R,{tab:q.t,red:c.red,chp:q.hp,tq:q.tq/.7376})}DYN.on=true;DYN.rpm=1500;DYN.pts=[];DYN.peak={w:0,c:0,t:0};DYN.snd=curDef.cat=='Custom'?engSound(JSON.parse(JSON.stringify(c)),DYN.R):sndFor(c);DYN.fail=null;
+ DYN.R=calc(c);if(curDef.real){const q=curDef.real;Object.assign(DYN.R,{tab:q.t,red:c.red,chp:q.hp,tq:q.tq/.7376})}DYN.on=true;DYN.rpm=1500;DYN.pts=[];DYN.peak={w:0,c:0,t:0};DYN.snd=engSound(JSON.parse(JSON.stringify(c)),DYN.R);DYN.fail=null;
  DYN.limit=1+Math.random()*.06;select(null);$('#dyn').hidden=false;$('#bpanel').hidden=true;busy();$('#dynmsg').hidden=true;playing=true;syncPlay()}
 function dynoStep(dt){if(!DYN.on)return;const R=DYN.R;DYN.rpm+=dt*(R.red-1500)/6.5;const r=Math.min(DYN.rpm,R.red),k=curveAt(R,r),rf=r/R.red;
  const whp=k.hp*(1-PO('dt',R.c.dt)[2]);DYN.pts.push([r,whp,k.hp,k.tq]);DYN.peak={w:Math.max(DYN.peak.w,whp),c:Math.max(DYN.peak.c,k.hp),t:Math.max(DYN.peak.t,k.tq)};
@@ -1109,17 +1139,17 @@ function dynoStep(dt){if(!DYN.on)return;const R=DYN.R;DYN.rpm+=dt*(R.red-1500)/6
   if(v>wv){wv=v;worst=l}}
  DYN.stress=wv;theta+=dt*r*.35;
  if(curDef.cat=='Custom'&&wv>=DYN.limit){boom(worst,r,wv);return}
- if(DYN.rpm>=R.red){DYN.on=false;if(curDef.real){const q=curDef.real;DYN.peak={c:q.hp,w:q.hp*(1-PO('dt',R.c.dt)[2]),t:q.tq/.7376}}$('#dynmsg').hidden=false;$('#dynmsg').innerHTML=`<b>Pull complete</b>${curDef.real?' · '+curDef.real.n+' (stock)':''} · ${Math.round(DYN.peak.w)} whp / ${Math.round(DYN.peak.c)} chp · ${Math.round(DYN.peak.t*.7376)} lb-ft${R.clutchL>1?' · <span style="color:#f2c21b">clutch would slip</span>':''}${curDef.cfg?'<br><button class="tb red" id="drvB">Drive this engine</button>':''}`;if(curDef.cfg){const q=clone(cfgNow());$('#drvB').onclick=()=>driveBuilt(q)}}}
-function drawDyno(){const cv=$('#dyncv');if($('#dyn').hidden)return;const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio,2);if(cv.width!=w*dp){cv.width=w*dp;cv.height=h*dp}
+ if(DYN.rpm>=R.red){DYN.on=false;if(curDef.real){const q=curDef.real;DYN.peak={c:q.hp,w:q.hp*(1-PO('dt',R.c.dt)[2]),t:q.tq/.7376}}stressUI();$('#dynmsg').hidden=false;$('#dynmsg').innerHTML=`<span><b>Pull complete</b>${curDef.real?'<br>'+curDef.real.n+' (stock)':''}${R.clutchL>1?'<br><span style="color:#f2c21b">Clutch would slip</span>':''}</span>${curDef.cfg?'<button class="tb red" id="drvB">Drive this engine</button>':''}`;if(curDef.cfg){const q=clone(cfgNow());$('#drvB').onclick=()=>driveBuilt(q)}}}
+function drawDyno(){const cv=$('#dyncv');if($('#dyn').hidden)return;const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio,2);if(cv.width!=Math.round(w*dp)||cv.height!=Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
  const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,h);c.fillStyle='rgba(10,10,12,.88)';c.fillRect(0,0,w,h);
- const R=DYN.R;if(!R)return;const mx=Math.max(100,R.chp*1.15),mt=Math.max(100,R.tq*1.15),X=r=>40+(r-1000)/(R.red-1000)*(w-56),Yp=v=>h-22-v/mx*(h-40),Yt=v=>h-22-v/mt*(h-40);
+ const R=DYN.R;if(!R)return;const mx=Math.max(100,R.chp*1.15),mt=Math.max(100,R.tq*1.15),X=r=>40+(r-1000)/(R.red-1000)*(w-56),Yp=v=>h-22-v/mx*(h-34),Yt=v=>h-22-v/mt*(h-34);
  c.strokeStyle='#2e2e35';c.lineWidth=1;c.font='600 10px Inter';c.fillStyle='#a9a9b0';c.textAlign='right';
- for(let i=0;i<=4;i++){const y=h-22-i*(h-40)/4;c.beginPath();c.moveTo(40,y);c.lineTo(w-14,y);c.stroke();c.fillText(Math.round(mx*i/4),36,y+3)}
+ for(let i=0;i<=4;i++){const y=h-22-i*(h-34)/4;c.beginPath();c.moveTo(40,y);c.lineTo(w-14,y);c.stroke();c.fillText(Math.round(mx*i/4),36,y+3)}
  c.textAlign='center';for(let r=2000,st=R.red<5000?500:2000;r<=R.red;r+=st)c.fillText(r/1000+'k',X(r),h-8);
  const line=(f,col,yf,wd=2)=>{c.strokeStyle=col;c.lineWidth=wd;c.beginPath();DYN.pts.forEach((p,i)=>{const x=X(p[0]),y=yf(p[f]);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
  line(3,'#a9a9b0',Yt,1.5);line(2,'#7a1a1d',Yp,1.5);line(1,'#ff3b41',Yp,2.5);
- c.textAlign='left';c.font='700 14px Oxanium,sans-serif';let x=46;for(const[t,col]of[[`${Math.round(DYN.peak.w)} whp`,'#ff3b41'],[`${Math.round(DYN.peak.c)} chp`,'#e4e4e8'],[`${Math.round(DYN.peak.t*.7376)} lb-ft`,'#a9a9b0']]){c.fillStyle=col;c.fillText(t,x,18);x+=c.measureText(t).width+12}
- c.font='600 11px Inter';c.fillStyle='#a9a9b0';c.fillText(`${Math.round(Math.min(DYN.rpm,R.red))} rpm`,46,34)}
+ const t=`<b>${Math.round(DYN.peak.w)}</b> whp <b>${Math.round(DYN.peak.c)}</b> hp <b>${Math.round(DYN.peak.t*.7376)}</b> lb-ft`,q=`${Math.round(Math.min(DYN.rpm,R.red)).toLocaleString()} rpm`;if(dynT!=t+q){dynT=t+q;$('#dynr').innerHTML=t;$('#dynq').textContent=q}}
+let dynT='';
 const BOOM={parts:[],t:0};
 function boom(l,r,wv){DYN.on=false;DYN.blown=true;DYN.fail=l;const g=model.g,V3=THREE.Vector3;
  const pk=pick.filter(p=>p.userData.k==l.part);const tgt=pk.length?pk[(Math.random()*pk.length)|0]:pick[0];const ci=tgt.userData.i;
@@ -1198,19 +1228,21 @@ const OEMS={
  V10:{pist:['Forged aluminum','forged'],inj:['Port and direct injectors',''],pump:['In-tank and high-pressure',''],fuel:['Premium 93',''],hdr:['Tubular headers','tube'],pan:['Dry sump','dry'],clutch:['Twin clutch pack','twin'],cn:'The real car uses a 7-speed dual-clutch gearbox.'},
  V12:{pist:['Forged aluminum','forged'],fuel:['Premium 93',''],hdr:['Tubular headers','tube'],pan:['Dry sump','dry'],clutch:['Twin-plate','twin'],tb:['Four throttle bodies','stock'],cn:'The real car shifts itself with an automated single-clutch gearbox.'},
  W16:{pist:['Forged aluminum','forged'],rods:['Titanium','ti'],fuel:['Premium 93',''],hdr:['Tubular manifold','tube'],pan:['Dry sump','dry'],clutch:['Twin clutch pack','twin'],tsize:['Four turbos',''],ic:['Water-to-air',''],exh:['Titanium, with catalysts','stock'],cn:'The real car uses a 7-speed dual-clutch gearbox.',ts:.62}};
+/* how many times its factory torque each engine survives on factory internals, and what lets go first */
+const HOLD={'Inline-3':[1.6,'pist'],'Inline-4':[2.0,'rods'],'Inline-5':[2.2,'rods'],'Inline-6':[1.95,'rods'],'Boxer-4':[1.6,'pist'],V6:[1.75,'rods'],Duramax:[2.1,'rods'],V8:[1.85,'rods'],V10:[1.85,'rods'],V12:[1.6,'rods'],W16:[1.5,'pist']};
 const OT={};
 /* every option for one stock engine, with what each can take */
-function oemTable(name){if(OT[name])return OT[name];const m=MODELS.find(x=>x.n==name),c=m.cfg,q=m.real,o=k=>(OEMS[name]||{})[k]||OEMC[k],L=dispL(c),tq=q.tq/.7376,tl=tq/L,hp=q.hp,red=c.red,boost=c.ind&&c.ind!='na'?c.psi||12:0,nt={twin:2,quad:4}[c.ind]||1,vr=c.ohv?1700:c.dohc===false?500:0,f=(k,a,...u)=>[['oem',o(k)[0],...a],...u],T={},dsl=c.diesel,ts=(OEMS[name]||{}).ts||.8;
- T.pist=f('pist',[tl/.60],['forged',dsl?'Forged aluminum':o('pist')[1]=='forged'?'Race forged':'Forged',Math.max(260,tl/.60*1.55)]);
- T.rods=f('rods',[tl/.62,red/.78],['forged','Forged H-beam',Math.max(230,tl/.62*1.4),Math.max(10500,red*1.35)],['billet','Billet',Math.max(340,tl/.62*1.95),Math.max(12000,red*1.5)]);
- T.crankm=f('crankm',[tl/.58,red/.76],...(o('crankm')[1]=='cast'?[['forged','Forged steel',Math.max(270,tl/.58*1.5),red*1.45]]:[]),['billet','Billet steel',Math.max(400,tl/.58*1.9),red*1.6]);
- T.vs=f('vs',[red*1.10+vr],['up','Uprated',red*1.10+vr+Math.max(400,red*.09)],['ti','Titanium retainers',red*1.10+vr+Math.max(800,red*.19)]);
+function oemTable(name){if(OT[name])return OT[name];const m=MODELS.find(x=>x.n==name),c=m.cfg,q=m.real,o=k=>(OEMS[name]||{})[k]||OEMC[k],L=dispL(c),tq=q.tq/.7376,tl=tq/L,hp=q.hp,red=c.red,boost=c.ind&&c.ind!='na'?c.psi||12:0,nt={twin:2,quad:4}[c.ind]||1,vr=c.ohv?1700:c.dohc===false?500:0,f=(k,a,...u)=>[['oem',o(k)[0],...a],...u],T={},dsl=c.diesel,ts=(OEMS[name]||{}).ts||.8,[mg,wk]=HOLD[name]||[1.7,'rods'],hold=k=>tl*mg*(k==wk?1:k=='crankm'?1.35:1.15);
+ T.pist=f('pist',[hold('pist')],['forged',dsl?'Forged aluminum':o('pist')[1]=='forged'?'Race forged':'Forged',Math.max(260,hold('pist')*1.6)]);
+ T.rods=f('rods',[hold('rods'),red/.78],['forged','Forged H-beam',Math.max(230,hold('rods')*1.5),Math.max(10500,red*1.35)],['billet','Billet',Math.max(340,hold('rods')*2.1),Math.max(12000,red*1.5)]);
+ T.crankm=f('crankm',[hold('crankm'),red/.76],...(o('crankm')[1]=='cast'?[['forged','Forged steel',Math.max(270,hold('crankm')*1.4),red*1.45]]:[]),['billet','Billet steel',Math.max(400,hold('crankm')*1.8),red*1.6]);
+ T.vs=f('vs',[red*1.16+vr],['up','Uprated',red*1.16+vr+Math.max(400,red*.09)],['ti','Titanium retainers',red*1.16+vr+Math.max(800,red*.19)]);
  T.valv=f('valv',[1,0],...PARTS.valv.o.slice(1,dsl?2:3));T.cams=f('cams',[1,1],...(dsl?[['street','Performance cam',1.04,1.02]]:PARTS.cams.o.slice(1)));
- T.studs=f('studs',[boost?boost/.62:9],['arp','ARP studs, multi-layer gasket',Math.max(36,boost*2.4)]);
+ T.studs=f('studs',[boost?boost*1.75:16],['arp','ARP studs, multi-layer gasket',Math.max(40,boost*2.8)]);
  T.tmg=f('tmg',[red*1.18],['hd',dsl?'Hardened gears':o('tmg')[1]=='belt'?'Reinforced belt':'Heavy-duty chain',red*1.7]);
  T.inj=f('inj',[hp/.62],['f35',dsl?'Bigger nozzles, +35%':'Flow +35%',hp/.62*1.35],['f75',dsl?'Bigger nozzles, +75%':'Flow +75%',hp/.62*1.75],['f150',dsl?'Race nozzles, +150%':'Flow +150%',hp/.62*2.5]);
  T.pump=f('pump',[hp/.60],['up',dsl?'Stroker pump':'High-flow pump',hp/.60*1.5],['dual','Twin pumps',hp/.60*2.6]);
- T.fuel=f('fuel',[18],['e85','E85',30],['race','Race 110',36]);T.plugs=f('plugs',[1],PARTS.plugs.o[1]);T.coils=f('coils',[Math.max(16,boost*1.35)],PARTS.coils.o[1]);
+ T.fuel=f('fuel',[18],['e85','E85',30],['race','Race 110',36]);T.plugs=f('plugs',[1],PARTS.plugs.o[1]);T.coils=f('coils',[Math.max(16,boost*1.5)],PARTS.coils.o[1]);
  T.hdr=f('hdr',[1],...(name=='Inline-3'?[]:boost?[['long',dsl?'High-flow manifold':o('hdr')[1]=='tube'?'Bigger-tube manifold':'Tubular turbo manifold',1.035]]:[...(o('hdr')[1]=='tube'?[]:[PARTS.hdr.o[1]]),['long','Long-tube headers',o('hdr')[1]=='tube'?1.02:1.045]]));
  T.exh=f('exh',[1,.08],...PARTS.exh.o.slice(1).map(x=>dsl&&x[0]=='cat'?['cat','Filter-back',1.01,.09]:x));T.intk=f('intk',[1],['cai','Cold-air intake',1.015]);T.tb=f('tb',[1],PARTS.tb.o[1]);T.tune=f('tune',[1,.87],['s1','Stage 1',1.03,1],['s2','Stage 2',boost?1.10:1.045,1.12],['race',dsl?'Competition map':'Race map',boost?1.18:1.06,1.25]);
  T.wp=f('wp',[1],...PARTS.wp.o.slice(1));T.pan=f('pan',[1],...(o('pan')[1]=='dry'?[]:PARTS.pan.o.slice(1)));T.fw=f('fw',[o('fw')[1]=='dm'?1.08:1],...(o('fw')[1]=='dm'?[['steel','Steel, one piece',1]]:[]),['lw','Lightweight steel',.8],...(dsl?[]:[['alu','Aluminum',.62]]));
@@ -1260,6 +1292,17 @@ Object.assign(INFO,{
  fpump:['Fuel pump','Feeds the rail. Direct injection needs a second pump, driven by the cam, that raises the pressure to thousands of psi.'],
  belt:['Timing drive','Ties the cams to the crank so the valves open at the right moment. The cam wheels have twice the teeth, so the cams turn once for every two turns of the crank.'],
  tcover:['Timing cover','Seals the timing drive and keeps dirt and fingers out.']});
+
+/* scratch builds: what plain parts really take */
+{const f=(k,v,x)=>{PARTS[k].o.find(o=>o[0]==v)[2]=x};f('pist','cast',150);f('pist','hyper',185);f('rods','cast',165);f('studs','stock',20)}
+/* the smallest turbo that can flow what the engine asks for */
+function fitTurbo(c){const q=quadN(c);for(const o of PARTS.tsize.o){c.tsize=o[0];const R=calc({...c,tsize:'xl',psi:c.psi||8});if(o[2]*q>=Math.min(R.hp0*1.1,PARTS.tsize.o[3][2]*q))break}return c}
+
+/* changing the size of the engine, or boosting it, also brings fuel parts that can feed it, the way a real kit does. Never smaller than what is fitted */
+function fitParts(c){if(c.oem){if(!oemBoost(c)){if(c.inj=='oem')c.inj='f35';if(c.pump=='oem')c.pump='up'}return c}
+ if(isT(c))fitTurbo(c);if(c.ind=='sc'){const w=calc({...c,scsize:'38'}).hp0*1.1;for(const o of PARTS.scsize.o){if(o[2]<w)c.scsize=PARTS.scsize.o[Math.min(3,PARTS.scsize.o.indexOf(o)+1)][0];else{c.scsize=o[0];break}}}
+ const hp=calc(c).chp*1.45*(c.fuel=='e85'?1.35:1);for(const o of PARTS.inj.o)if(injHP(c,o)>=hp||o===PARTS.inj.o[4]){if(+c.inj<o[0]||c.inj==null)c.inj=o[0];break}
+ for(const o of PARTS.pump.o)if(o[2]>=hp||o===PARTS.pump.o[3]){if(+c.pump<o[0]||c.pump==null)c.pump=o[0];break}return c}
 const subOf=d=>d.cfg?`${d.cfg.n} cyl · ${dispL(d.cfg).toFixed(1)} L · ${LNAME[d.cfg.kind]}`:d.s;
 function icon(d){const c=d.cfg,S='style="stroke:var(--ac)" stroke-linecap="round" fill="none"';let b='';
  if(c&&c.kind=='inline'){const n=c.n,w=40/n;for(let i=0;i<n;i++)b+=`<rect x="${8+i*w+w*.2}" y="6" width="${w*.6}" height="24" rx="2" style="fill:var(--ac)"/>`;b+=`<rect x="6" y="30" width="44" height="4" rx="2" style="fill:var(--ac)"/>`}
@@ -3532,7 +3575,7 @@ const engHash=c=>{const t=JSON.stringify(c);let h=5381;for(let i=0;i<t.length;i+
 /* its own voice, worked out from the build: firing order, cylinder size, redline, exhaust, cams and boost */
 function engSound(c,R){const n=c.n,id=engHash(c);if(SND[id])return id;for(const k in SND)if(k.startsWith('ce-')&&k!=sndId&&k!=CAR.sid){delete SND[k];delete BANKS[k]}
  const b=SND[sndFor(c)]||SND.m3e30,v=R.L/n,hi=clamp((R.red-4500)/4500,0,1),ex={stock:[.86,.03,1],cat:[1,.055,1.1],straight:[1.22,.1,1.25]}[c.exh]||[1,.05,1],fi=c.ind&&c.ind!='na',tb=fi&&c.ind!='sc',wild=c.cams=='race'?.04:0;
- const p=c.diesel?b.p:n==4&&c.kind=='boxer'?ev(4,[1,.62,.95,.7],null,[0,2.7,.2,2.3]):n==2&&c.kind=='v'?[[0,1,0,0],[360+(c.va||90),.94,1,0]]:n==4&&c.kind=='v'?ev(4,[1,.9,.96,.92],[0,1,1,0]):n==8&&c.kind=='v'&&!c.flat?ev(8,[1,.94,.9,1,.95,.92,1,.9],[0,1,0,0,1,0,1,1]):n==5?ev(5,[1,.78,.97,.86,.72]):ev(n,[1,.93,.97,.9,.98,.92],c.kind=='inline'?null:[0,1]);
+ const fo=foOf(c),amp=[1,.93,.97,.9,.98,.92,.99,.91],p=fo&&fo.rows?fo.o.map((k,i)=>[fo.at(k),amp[i%8],fo.rows.some(q=>q[1]==k)?1:0,0]):c.diesel?b.p:n==4&&c.kind=='boxer'?ev(4,[1,.62,.95,.7],null,[0,2.7,.2,2.3]):n==2&&c.kind=='v'?[[0,1,0,0],[360+(c.va||90),.94,1,0]]:n==4&&c.kind=='v'?ev(4,[1,.9,.96,.92],[0,1,1,0]):n==8&&c.kind=='v'&&!c.flat?ev(8,[1,.94,.9,1,.95,.92,1,.9],[0,1,0,0,1,0,1,1]):n==5?ev(5,[1,.78,.97,.86,.72]):ev(n,[1,.93,.97,.9,.98,.92],c.kind=='inline'?null:[0,1]);
  const same=b.p.length==n,hz=1+(hi-.5)*.5;
  SND[id]=c.diesel?{...b,top:R.red+200,sp:[1500,1200]}:{p,tau:(3.2-1.85*hi)*Math.pow(v/.5,.3),nz:clamp(.38+.1*(c.itb?1:0)+(tb?.07:0),.3,.62),pipe:(8-4.6*hi)*(c.exh=='straight'?.9:1),k:.5,fm:same?b.fm.map(f=>f.slice()):[[(70+165*hi)*hz,1.1,6-2*hi],[(205+420*hi)*hz,1.2,5],[(600+750*hi)*hz,1.3,3+2*hi],...(hi>.7?[[2700,1.2,4]]:[])],cut:(2700+4900*hi)*ex[0]*(tb?.85:1),drv:1.55*ex[2],pop:ex[1]+(c.tune=='race'?.04:c.tune=='s2'?.02:0),lope:(wild||(n==8&&c.kind=='v'&&!c.flat?.03:0))+(c.ohv?.012:0),clat:c.ohv?.07:0,
   turbo:fi?1:0,sc:c.ind=='sc'?1:0,lift:tb?'flutter':null,fl:{s:.7,m:.95,l:1.15,xl:1.3}[c.tsize]||1,top:R.red+200,lo:R.red<4500?600:800,sp:tb?[R.spool*.7,R.spool*.6]:[900,R.red*.5]};return id}
@@ -3590,18 +3633,18 @@ let last=performance.now();
 const clone=o=>JSON.parse(JSON.stringify(o)),BASEC={};
 /* a stock engine as a parts list: rated power from its real numbers, and parts strong enough to live at that power */
 function baseCfg(d){if(BASEC[d.n])return clone(BASEC[d.n]);const c={...PDEF,dohc:true,ind:'na',psi:12,itb:false,flat:false,vc:'#b3262b',...clone(d.cfg)},q=d.real;c.oem=d.n;for(const k in PARTS)if(k!='dt'&&k!='scsize')c[k]='oem';if(!isT(c)){c.tsize='m';c.ic='stock'}
- c.cal=1;let R=calc(c);c.cal=q.hp/R.chp;R=calc(c);c.calt=q.tq/.7376/R.tq;const l=calc(c).loads.find(l=>l.k=='fuel');if(R.forced)c.kn=.62/l.v;else c.kn=.9;BASEC[d.n]=c;return clone(c)}
+ c.cal=1;let R=calc(c);c.cal=q.hp/R.hp0;R=calc(c);c.calt=q.tq/.7376/R.tq;const l=calc(c).loads.find(l=>l.k=='fuel');if(R.forced)c.kn=.5/l.v;else c.kn=.9;BASEC[d.n]=c;return clone(c)}
 const GM_pump=o=>({up:M.damper2||(M.damper2=std(0x2f7be0,.6,.35)),dual:M.gear}[o.pump]||({340:M.damper2||M.steel,450:M.purple,900:M.gear}[o.pump]||M.alu));
 const cfgNow=()=>!curDef.cfg?null:curDef.cat=='Custom'?BLD:baseCfg(curDef);
 function saveBuild(){if(BLD)save('gs-bld',JSON.stringify(BLD))}
-function lastBuild(){try{const c=JSON.parse(localStorage.getItem('gs-bld'));return c&&CYLS[c.kind]&&CYLS[c.kind].includes(c.n)&&c.bore>40&&c.stroke>40?c:null}catch(e){return null}}
+function lastBuild(){try{const c=JSON.parse(localStorage.getItem('gs-bld'));return c&&CYLS[c.kind]&&CYLS[c.kind].includes(c.n)&&c.bore>40&&c.stroke>40?(c.v2?c:(c.v2=1,fitParts(c))):null}catch(e){return null}}
 /* one place that knows what every choice does to a build */
 function applyOpt(c,k,v){if(k=='vt'){c.ohv=v=='ohv'?1:0;c.dohc=v=='dohc';if(c.ohv)c.red=Math.min(c.red,Math.max(3000,Math.floor((PO('vs',c.vs)[2]-1700)*.93/100)*100))}
  else c[k]=v;
  if(k=='kind'){const ns=CYLS[v];if(!ns.includes(c.n))c.n=ns.includes(4)?4:ns[0];if(v=='w')c.va=90;if(v=='inline'&&c.ind=='twin')c.ind='turbo'}
- if(k=='ind'){if(v=='sc')c.itb=false;if(c.oem){const o=oemBoost(c);c.tsize=o?'oem':'m';c.ic=o?'oem':'stock';if(!o)c.psi=Math.min(c.psi||8,8)}}return c}
-let bldT;function setOpt(k,v,fly,now){if(!curDef.cfg)return;if(curDef.cat!='Custom')BLD=baseCfg(curDef);applyOpt(BLD,k,v);saveBuild();clearTimeout(bldT);
- const go=()=>{if(fly)INST={keys:new Set(fly),t:1};loadDef(customDef(),true)};if(now)go();else bldT=setTimeout(go,120)}
+ if(k=='ind'){if(v=='sc')c.itb=false;if(c.oem){const o=oemBoost(c);c.tsize=o?'oem':'m';c.ic=o?'oem':'fmic';if(!o)c.psi=Math.min(c.psi||8,8);if(!o&&isT(c))fitTurbo(c)}else if(isT(c)){c.psi=Math.min(c.psi||8,8);fitTurbo(c)}else if(v=='sc')c.psi=Math.min(c.psi||6,6)}if(k=='ind'||k=='kind'||k=='n')fitParts(c);return c}
+let bldT,bldD=null;function setOpt(k,v,fly,now){if(!curDef.cfg)return;if(curDef.cat!='Custom'&&bldD!==curDef)BLD=baseCfg(curDef);bldD=curDef;applyOpt(BLD,k,v);saveBuild();clearTimeout(bldT);
+ const go=()=>{if(bldD!==curDef)return;bldD=null;if(fly)INST={keys:new Set(fly),t:1};loadDef(customDef(),true)};if(now)go();else bldT=setTimeout(go,120)}
 /* ---- choices, each with what it can take and what it does to the power ---- */
 const lb=x=>Math.round(x*.7376/5)*5,FUELHP=c=>c.fuel=='e85'?1.35:1;
 function optRow(id,c){const P=PARTS[id=id.replace('P:','')],forced=c.ind&&c.ind!='na',L=dispL(c),cards=(label,cur,opts)=>({id,label,cur,opts}),slide=(label,min,max,step,cur,unit)=>({id,label,min,max,step,cur,unit}),om=c.oem&&MODELS.find(m=>m.n==c.oem).cfg;
@@ -3623,7 +3666,7 @@ function optRow(id,c){const P=PARTS[id=id.replace('P:','')],forced=c.ind&&c.ind!
  if(!P)return null;const m=quadN(c),hold=x=>`Holds ${lb(x[2]*L)} lb-ft`,rp=x=>`Safe to ${(Math.round(x/100)*100).toLocaleString('en-US')} rpm`,vr=c.ohv?1700:c.dohc===false?500:0,sp={pist:hold,rods:hold,crankm:hold,vs:x=>rp(x[2]+PO('valv',c.valv,c)[3]-vr),tmg:x=>rp(x[2]),studs:x=>`Seals up to ${Math.round(x[2])} psi`,coils:x=>`Strong spark to ${Math.round(x[2])} psi`,tsize:x=>`Up to ${Math.round(x[2]*m/5)*5} hp`,scsize:x=>`Up to ${x[2]} hp`,clutch:x=>`Holds ${lb(x[2])} lb-ft`,inj:x=>`Feeds ${Math.round(injHP(c,x)/FUELHP(c)/5)*5} hp`,pump:x=>`Feeds ${Math.round(x[2]/FUELHP(c)/5)*5} hp`,dt:x=>`${Math.round(x[2]*100)}% lost to the wheels`,
   fw:x=>x[2]>1.02?'Smoothest, slowest to rev':x[2]>=1?'Smooth and tough':x[2]>.7?'Revs quicker':'Revs quickest, idles rougher',valv:x=>x[0]=='os'?'Bigger, more airflow':x[0]=='ti'?'Lighter, revs higher':'',plugs:x=>x[0]=='cold'?'Resists knock under boost':'',wp:x=>({hf:'Moves more coolant',elec:'No drag from a belt'}[x[0]]||''),pan:x=>({baf:'Keeps oil in place in corners',dry:'Oil in its own tank, less drag'}[x[0]]||''),tune:x=>({s1:'Mild',s2:'Needs supporting parts',race:c.diesel?'Lots of smoke and heat':'Needs race fuel or E85'}[x[0]]||''),ic:x=>x[0]=='none'?'Hot air, knocks sooner':''}[id];
  return cards(P.n,c[id]??PDEF[id],optsOf(id,c).map(x=>[x[0],x[1],[x[0]==='oem'?'Factory part':'',sp?sp(x):''].filter(Boolean).join('. ')]))}
-const riskCol=v=>v<.75?'#2fd37a':v<.95?'#f2c21b':'#ff5a5f',pct=v=>Math.round(v*100);
+const riskCol=v=>v<.75?'#2fd37a':v<.95?'#f2c21b':'#ff5a5f',pct=v=>v<=.65?Math.round(v/.65*4):v>=1?Math.min(100,Math.round(92+(v-1)*160)):Math.round(4+88*Math.pow((v-.65)/.35,1.5))/* chance of it letting go on a full pull */;
 function rowsHTML(ids,c){const R0=calc(c);return ids.map(i=>optRow(i,c)).filter(Boolean).map(r=>{
  if(r.sw)return`<div class="orow"><h4>${r.label}</h4><div class="sw">${r.sw.map(([h,t])=>`<button data-o="vc" data-v="${h}" aria-label="${t}" aria-pressed="${r.cur==h}" style="background:${h}"></button>`).join('')}</div></div>`;
  if(!r.opts)return`<div class="orow"><h4>${r.label} <b data-out="${r.id}">${r.cur.toLocaleString('en-US')}${r.unit}</b></h4><input type="range" data-o="${r.id}" data-u="${r.unit}" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.cur}" aria-label="${r.label}"></div>`;
@@ -3826,7 +3869,7 @@ function buildManual(){const T=tMats(),V3=THREE.Vector3,g=new THREE.Group(),add=
 const GP={N:[0,0],R:[-2,-1],1:[-1,-1],2:[-1,1],3:[0,-1],4:[0,1],5:[1,-1],6:[1,1]};let uDt=1/60;
 Object.assign(INFO,{sun:['Sun gear','The gear in the middle of a planetary set. Hold it, drive it or let it spin, and the ratio changes.'],planet:['Planet gears','Roll between the sun and the ring. They are always meshed, so an automatic never has to slide gears in and out.'],carrier:['Planet carrier','Holds the planets and turns with them as they walk around the sun.'],ring:['Ring gear','Teeth on the inside, wrapped around the planets.'],cpack:['Clutch pack','A stack of thin plates. Oil pressure squeezes them so two parts turn as one, or one is held to the case. Orange means it is on.'],drum:['Connecting drum','Ties a part of one gearset to a part of the next, so they always turn together.'],mshaft:['Middle shaft','Links three of the clutches to each other. It is the trick that gets ten gears out of four gearsets.'],ishaft:['Input shaft','Turned by the torque converter.'],oshaft:['Output shaft','Goes to the driveshaft and the wheels.'],tcpump:['Torque converter: pump','Bolted to the engine. Its blades fling oil at the turbine.'],turbine:['Torque converter: turbine','Spun by the oil from the pump, with no solid connection. That is why an automatic can sit in gear at a stop.'],stator:['Stator','Turns the oil around before it returns to the pump. This multiplies torque when you pull away.'],lockup:['Lock-up clutch','Joins engine and input directly at cruise, so nothing is lost to slipping oil.'],opump:['Oil pump','Driven by the engine. Makes the pressure that works every clutch.'],vbody:['Valve body','A maze of channels that sends oil to the right clutches.'],sol:['Solenoids','Electric valves. The computer uses them to choose which clutches come on.'],
  sgear:['Speed gear','Meshed with its partner all the time. It spins free until a sleeve locks it to the shaft.'],csg:['Countershaft gear','Fixed to the lower shaft, so it always turns with the engine side.'],msg:['Output shaft gear','Fixed to the output shaft. In 5th and 6th its partner below does the locking.'],csh:['Countershaft','Carries power from the input to whichever gear is locked.'],msh:['Output shaft','Runs through the middle of the speed gears and out to the driveshaft.'],dog:['Engagement teeth','Small teeth on the side of each gear. The sleeve slides over them to lock the gear.'],synchro:['Synchro ring','A brass cone brake. It rubs the gear up or down to the shaft\u2019s speed before the teeth meet. Skip it and you hear a grind.'],hub:['Synchro hub','Splined to the shaft. The sleeve rides on its outside.'],rail2:['Shift rails','Rods that carry the forks. The lever picks one and slides it.'],idler:['Reverse idler','An extra gear in the chain. One more gear means the output turns the other way.'],lever:['Shift lever','Side to side picks a rail. Forward and back slides it.'],brg:['Bearings','Hold the shafts in line while they spin.']});
-MODELS.push({n:'6-speed manual',cat:'Transmissions',s:'Tremec TR-6060 layout. Shift it yourself',icon:'gear',b:buildManual},...Object.keys(ATX).map(k=>({n:ATX[k].n,cat:'Transmissions',s:ATX[k].s,icon:'gear',b:()=>buildAuto(k)})));{const w=MODELS.find(m=>m.n=='WRX drivetrain');w.cat='Transmissions'}
+MODELS.push({n:'6-speed manual',cat:'Transmissions',s:'Tremec TR-6060 layout',icon:'gear',b:buildManual},...Object.keys(ATX).map(k=>({n:ATX[k].n,cat:'Transmissions',s:ATX[k].s,icon:'gear',b:()=>buildAuto(k)})));{const w=MODELS.find(m=>m.n=='WRX drivetrain');w.cat='Transmissions'}
 /* readout on the stage, and a shifter you can drag */
 let tiT='';function transUI(){const i=$('#tinfo'),h=$('#hgate');if(!model||!model.info){if(!i.hidden){i.hidden=true;h.hidden=true;tiT='';$('#eng').classList.remove('gated')}return}const t=model.info();if(t!=tiT){tiT=t;i.innerHTML=t;i.hidden=false;for(const b of $$('#mctl [data-c]'))b.setAttribute('aria-pressed',model.val(b.dataset.c)==b.dataset.v)}$('#eng').classList.toggle('gated',!!model.gate);h.hidden=!model.gate;if(model.gate&&!hgD){const p=model.gate[model.gear()];knobAt(p[0],p[1])}}
 let hgD=null;const hgX=x=>18+(x+2)*30,hgY=y=>55+y*28,knobAt=(x,y)=>{const k=$('#hgk');k.setAttribute('cx',hgX(x));k.setAttribute('cy',hgY(y))};
